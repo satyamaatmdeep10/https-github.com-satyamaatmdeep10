@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #131720;
+            --accent-bg: #1a1f2e;
+            --primary-text: #e4e7eb;
+            --secondary-text: #9ca3af;
+            --accent-color: #3b82f6;
+            --accent-secondary: #06b6d4;
+            --success-color: #10b981;
+            --border-color: #1f2937;
+            --code-bg: #0d1117;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--primary-bg);
+            color: var(--primary-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .logo::before {
+            content: '$ ';
+            color: var(--success-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-text);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                transform: translateY(30px);
+            }
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+        section:nth-child(6) { animation-delay: 0.5s; }
+        section:nth-child(7) { animation-delay: 0.6s; }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-text), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-text);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::before {
+            content: '//';
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-color);
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .section-description {
+            color: var(--secondary-text);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-text);
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category h3::before {
+            content: '▸';
+            color: var(--accent-color);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--code-bg);
+            color: var(--primary-text);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            background: var(--code-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .project-description {
+            color: var(--secondary-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background: var(--accent-bg);
+            color: var(--accent-color);
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+        }
+
+        .project-highlights {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-highlights li {
+            color: var(--secondary-text);
+            padding-left: 1.5rem;
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+
+        .project-highlights li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid var(--primary-bg);
+        }
+
+        .experience-header {
+            margin-bottom: 1rem;
+        }
+
+        .experience-item h3 {
+            font-size: 1.4rem;
+            color: var(--primary-text);
+            margin-bottom: 0.3rem;
+        }
+
+        .experience-company {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .experience-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+
+        .experience-description {
+            color: var(--secondary-text);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .experience-achievements {
+            list-style: none;
+        }
+
+        .experience-achievements li {
+            color: var(--secondary-text);
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .experience-achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Certifications Section */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--secondary-bg);
+            padding: 1.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .cert-card:hover {
+            border-color: var(--success-color);
+            transform: translateY(-3px);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .cert-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary-text);
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-issuer {
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            width: 50px;
+            height: 50px;
+            background: var(--accent-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details a {
+            color: var(--primary-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            background: var(--secondary-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--primary-text);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+
+        /* Scroll effects */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">satyam_singh</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag">#!/bin/bash</div>
+                <h1>Satyam Singh</h1>
+                <p class="hero-subtitle">DevOps Engineer | Transitioning to AI/MLOps</p>
+                <p class="hero-description">
+                    DevOps Engineer with expertise in AWS, Kubernetes, Docker, and CI/CD pipelines. 
+                    Building automated infrastructure solutions and expanding into AI/MLOps engineering 
+                    with hands-on experience in LLM deployment and prompt engineering.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="section-description">Transforming infrastructure challenges into elegant solutions</p>
+            
+            <div class="about-grid">
+                <div class="about-content">
+                    <p>
+                        I'm a DevOps Engineer with over a year of hands-on experience in AWS, Kubernetes, 
+                        Docker, and CI/CD pipelines. My expertise lies in deploying containerized applications 
+                        on EKS, building automated pipelines, and implementing robust monitoring solutions.
+                    </p>
+                    <p>
+                        Currently transitioning into AI/MLOps engineering, I'm expanding my skillset with 
+                        LLM deployment, prompt engineering, and MLOps practices. I've successfully deployed 
+                        open-source LLMs on AWS EKS and built AI-assisted CI/CD pipelines with automated 
+                        code review and security scanning.
+                    </p>
+                    <p>
+                        I believe in infrastructure as code, automation-first approaches, and implementing 
+                        DevSecOps practices to deliver secure, scalable solutions. My focus is on reducing 
+                        deployment times, optimizing cloud costs, and maintaining high availability.
+                    </p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">1+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime Achieved</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">60%</span>
+                        <span class="stat-label">Ops Effort Reduction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">40%</span>
+                        <span class="stat-label">Deploy Time Cut</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <p class="section-description">A comprehensive toolkit for modern infrastructure management</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Cloud Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS EC2</span>
+                        <span class="skill-tag">AWS EKS</span>
+                        <span class="skill-tag">AWS Lambda</span>
+                        <span class="skill-tag">AWS S3</span>
+                        <span class="skill-tag">AWS RDS</span>
+                        <span class="skill-tag">AWS VPC</span>
+                        <span class="skill-tag">AWS WAF</span>
+                        <span class="skill-tag">AWS Bedrock</span>
+                        <span class="skill-tag">AWS SageMaker</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Oracle Cloud</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Containers & Orchestration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">AWS EKS</span>
+                        <span class="skill-tag">AWS ECR</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>CI/CD Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">GitHub Actions</span>
+                        <span class="skill-tag">GitLab CI</span>
+                        <span class="skill-tag">Azure DevOps</span>
+                        <span class="skill-tag">Git</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Automation & IaC</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">PowerShell</span>
+                        <span class="skill-tag">Bash</span>
+                        <span class="skill-tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Monitoring & Logging</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Prometheus</span>
+                        <span class="skill-tag">Grafana</span>
+                        <span class="skill-tag">CloudWatch</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Security & Compliance</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS Secrets Manager</span>
+                        <span class="skill-tag">SonarQube</span>
+                        <span class="skill-tag">OWASP</span>
+                        <span class="skill-tag">Trivy</span>
+                        <span class="skill-tag">IAM</span>
+                        <span class="skill-tag">VPC</span>
+                        <span class="skill-tag">Security Groups</span>
+                        <span class="skill-tag">SSL/TLS</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">DynamoDB</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>AI/MLOps</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Prompt Engineering</span>
+                        <span class="skill-tag">LLM Deployment</span>
+                        <span class="skill-tag">vLLM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <p class="section-description">Key infrastructure implementations and automation projects</p>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>LLM Deployment with AI-Powered CI/CD on AWS EKS</h3>
+                            <div class="project-type">AI/MLOps</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        Deployed open-source LLM (Llama/Mistral) on AWS EKS using vLLM for scalable model serving 
+                        with auto-scaling node groups. Built AI-assisted GitHub Actions pipeline with comprehensive 
+                        security scanning and automated deployments.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">AWS EKS</span>
+                        <span class="tech-badge">vLLM</span>
+                        <span class="tech-badge">GitHub Actions</span>
+                        <span class="tech-badge">Trivy</span>
+                        <span class="tech-badge">SonarQube</span>
+                        <span class="tech-badge">Prometheus</span>
+                        <span class="tech-badge">Grafana</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Implemented automated code review and vulnerability scanning in CI/CD pipeline</li>
+                        <li>Configured real-time monitoring for model latency, token throughput and GPU utilization</li>
+                        <li>Integrated CloudWatch alerts and Lambda-based auto-remediation for model drift detection</li>
+                        <li>Enabled auto-scaling node groups for optimal resource utilization</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>DevSecOps Pipeline - Netflix Clone Deployment</h3>
+                            <div class="project-type">DevSecOps</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        Deployed a Netflix Clone application on AWS EC2 using Docker with a fully automated Jenkins 
+                        pipeline implementing DevSecOps best practices for secure, scalable continuous delivery.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">AWS EC2</span>
+                        <span class="tech-badge">Docker</span>
+                        <span class="tech-badge">Jenkins</span>
+                        <span class="tech-badge">SonarQube</span>
+                        <span class="tech-badge">Trivy</span>
+                        <span class="tech-badge">OWASP</span>
+                        <span class="tech-badge">Prometheus</span>
+                        <span class="tech-badge">Grafana</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Built automated Jenkins pipeline for code checkout, static analysis, and deployment</li>
+                        <li>Integrated security scanning tools across the full CI/CD pipeline</li>
+                        <li>Configured real-time application monitoring with Prometheus and Grafana</li>
+                        <li>Implemented DevSecOps practices for automated vulnerability detection</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>AWS Infrastructure Automation & Optimization</h3>
+                            <div class="project-type">Cloud Automation</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        Automated EC2 instance scheduling and EBS lifecycle management using Lambda and CloudWatch, 
+                        significantly reducing operational overhead and optimizing cloud costs.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">AWS Lambda</span>
+                        <span class="tech-badge">CloudWatch</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">AWS EC2</span>
+                        <span class="tech-badge">AWS EBS</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Reduced manual operations effort by 60% through automated scheduling</li>
+                        <li>Cut idle compute costs with intelligent instance start/stop automation</li>
+                        <li>Automated EBS snapshot scheduling reducing manual backup effort by 70%</li>
+                        <li>Implemented CloudWatch Events for event-driven automation</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>Containerized Application Deployment on EKS</h3>
+                            <div class="project-type">Infrastructure</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        Designed auto-scaling Kubernetes clusters on AWS EKS with optimized Docker containers 
+                        and secure multi-environment deployment workflows using ECR and S3.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">AWS EKS</span>
+                        <span class="tech-badge">Docker</span>
+                        <span class="tech-badge">AWS ECR</span>
+                        <span class="tech-badge">AWS S3</span>
+                        <span class="tech-badge">GitHub Actions</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Achieved 99.9% uptime through auto-scaling and high availability design</li>
+                        <li>Reduced deployment time by 40% with optimized containerization</li>
+                        <li>Optimized resource utilization by 35% through intelligent scaling policies</li>
+                        <li>Eliminated manual image handling across 3 deployment environments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <p class="section-description">Professional journey in DevOps and cloud infrastructure</p>
+            
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>DevOps Engineer Trainee</h3>
+                        <p class="experience-company">Solulab, Ahmedabad</p>
+                        <p class="experience-period">June 2024 – Oct 2024</p>
+                    </div>
+                    <p class="experience-description">
+                        Led DevOps initiatives for containerized applications and cloud infrastructure automation, 
+                        focusing on AWS EKS deployments and CI/CD pipeline optimization.
+                    </p>
+                    <ul class="experience-achievements">
+                        <li>Automated EC2 instance scheduling using AWS Lambda and CloudWatch Events, reducing manual ops effort by 60% and cutting idle compute costs</li>
+                        <li>Built and optimized Dockerfiles for containerized applications; integrated with AWS EKS and ECR, reducing deployment time by 40% across environments</li>
+                        <li>Designed auto-scaling Kubernetes clusters on AWS EKS, improving availability to 99.9% uptime and optimizing resource utilization by 35%</li>
+                        <li>Enhanced GitHub Actions workflows with automated build, test and deploy stages, cutting release cycle time from days to under 2 hours</li>
+                        <li>Optimized ECR–S3 integration for secure, multi-environment deployments, eliminating manual image handling across 3 deployment environments</li>
+                        <li>Configured Prometheus and Grafana dashboards for comprehensive infrastructure monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Azure DevOps Engineer Trainee</h3>
+                        <p class="experience-company">Sigma Solve Ltd., Ahmedabad</p>
+                        <p class="experience-period">Feb 2024 – June 2024</p>
+                    </div>
+                    <p class="experience-description">
+                        Managed cloud infrastructure on AWS and Azure, focusing on deployment automation, 
+                        cost optimization, and monitoring solutions.
+                    </p>
+                    <ul class="experience-achievements">
+                        <li>Deployed and managed DocuAI project on AWS EC2, achieving 99.8% uptime through proactive security hardening and instance monitoring</li>
+                        <li>Automated EBS snapshot scheduling and volume lifecycle management, reducing manual backup effort by 70% and strengthening data protection</li>
+                        <li>Analyzed Azure billing reports to identify cost optimization opportunities, contributing to a 15% reduction in monthly cloud spend for clients</li>
+                        <li>Set up Nginx server monitoring dashboards in Grafana, improving incident visibility and reducing average downtime resolution time by 50%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <p class="section-description">Academic background and qualifications</p>
+            
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Bachelor of Technology - Information Technology</h3>
+                        <p class="experience-company">Global Engineering College, Jabalpur</p>
+                        <p class="experience-period">2019 – 2023</p>
+                    </div>
+                    <p class="experience-description">
+                        Graduated with a CGPA of 8.35/10.0, specializing in Information Technology with 
+                        focus on cloud computing, software development, and system administration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2>Certifications</h2>
+            <p class="section-description">Professional certifications and achievements</p>
+            
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">☁️</div>
+                    <div class="cert-content">
+                        <h4>Oracle Cloud Infrastructure 2025 Certified DevOps Professional</h4>
+                        <p class="cert-issuer">Oracle</p>
+                        <p class="cert-date">2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">🌐</div>
+                    <div class="cert-content">
+                        <h4>Oracle Cloud Infrastructure 2025 Certified Multicloud Architect Professional</h4>
+                        <p class="cert-issuer">Oracle</p>
+                        <p class="cert-date">2025</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">☁️</div>
+                    <div class="cert-content">
+                        <h4>AWS Academy Cloud Foundations</h4>
+                        <p class="cert-issuer">Amazon Web Services</p>
+                        <p class="cert-date">2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="section-description">Let's discuss your infrastructure challenges</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:satyamaatmdeep10@gmail.com">satyamaatmdeep10@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <a href="tel:+917706816329">+91 7706816329</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <a href="https://www.linkedin.com/in/satyam-singh-b80a66226/" target="_blank">linkedin.com/in/satyam-singh</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🐙</div>
+                        <div class="contact-details">
+                            <h4>GitHub</h4>
+                            <a href="https://github.com/satyamaatmdeep10" target="_blank">github.com/satyamaatmdeep10</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <a>Gorakhpur, Uttar Pradesh, India</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell me about your project or infrastructure needs..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2026 Satyam Singh - DevOps Portfolio. Built with passion for automation.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll-based fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+        // Active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--primary-text)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
